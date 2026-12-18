@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f35"><title>葡萄牙语动词练习｜欧洲葡语</title>
+<style>
+:root{--green:#174b3d;--mint:#eaf3ee;--ink:#1d2925;--muted:#66736d;--line:#dce5df;--red:#b33b36}*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:900px;margin:auto;padding:22px 16px 60px}.hero{background:var(--green);color:white;border-radius:20px;padding:24px}.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;color:#d8e9e1}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button,.btn{border:0;border-radius:11px;padding:11px 15px;background:#e5ece7;color:var(--green);font-weight:650;white-space:nowrap}.tabs button.active,.btn.primary{background:var(--green);color:white}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin:12px 0;box-shadow:0 4px 18px #193c2a08}.muted{color:var(--muted);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,input{font:inherit;border:1px solid #cbd8d0;border-radius:10px;padding:12px;background:white;min-width:0}select{flex:1}input{width:100%}.question{font-size:22px;font-weight:750;margin:12px 0}.answer{font-size:19px;font-weight:700;letter-spacing:.2px}.good{color:#19734e}.bad{color:var(--red)}.hidden{display:none}.stat{background:var(--mint);padding:12px;border-radius:12px;flex:1;min-width:100px}.stat b{display:block;font-size:23px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.small{font-size:13px}.btn{cursor:pointer}.btn:disabled{opacity:.45}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style></head><body><main class="wrap">
+<header class="hero"><h1>葡萄牙语动词练习</h1><p>欧洲葡萄牙语 · 不包含 vós · 随机抽查与专项训练</p></header>
+<nav class="tabs"><button class="active" data-tab="quiz">开始练习</button><button data-tab="mistakes">错题本 <span id="mistakeCount">0</span></button><button data-tab="guide">学习范围</button></nav>
+<section id="quiz" class="panel">
+<div class="row"><div class="stat"><span class="muted">本轮答对</span><b id="correct">0</b></div><div class="stat"><span class="muted">本轮题数</span><b id="total">0</b></div><div class="stat"><span class="muted">正确率</span><b id="rate">—</b></div></div>
+<h2>练习设置</h2><div class="row"><select id="mode"><option value="all">全范围随机</option><option value="tense">指定语式／时态</option><option value="verb">指定动词</option></select><select id="tense"></select><select id="verb"></select></div>
+<div class="muted" style="margin-top:8px">题目将从所选范围抽取动词、人称及形式。复合时态按完整短语作答。</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<div class="pill" id="tenseName">等待出题</div><div class="question" id="prompt">点击“出下一题”开始</div><div class="muted" id="hint"></div>
+<input id="answer" autocomplete="off" autocapitalize="none" placeholder="输入葡萄牙语答案，注意重音符号">
+<div class="row" style="margin-top:12px"><button class="btn primary" id="check">检查答案</button><button class="btn" id="next">出下一题</button><button class="btn" id="show">显示答案</button></div><div id="feedback" style="margin-top:14px"></div>
+</section>
+<section id="mistakes" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>错题本</h2><button class="btn" id="clear">清空错题</button></div><p class="muted">答错后自动收录；复习答对即可从错题本移除。错题保存在当前浏览器。</p><div id="mistakeList"></div></section>
+<section id="guide" class="panel hidden"><h2>学习范围</h2><div id="guideList"></div><p class="muted">当前版本内置常用动词及规则变位练习数据。遇到未收录的不规则动词时，不会凭空生成其特殊形式；请以权威词典核对。后续可继续扩充动词库。</p></section>
+<footer>欧洲葡语练习工具 · 数据保存在本机浏览器，不会上传答案。</footer>
+</main>
+<script>
+const persons=['eu','tu','ele/ela/você','nós','eles/elas/vocês'];
+const tenses=[
+{id:'fut',name:'陈述式将来未完成时 · Futuro Imperfeito do Indicativo'},
+{id:'impf',name:'陈述式过去未完成时 · Pretérito Imperfeito do Indicativo'},
+{id:'infp',name:'有人称不定式 · Infinitivo Pessoal'},
+{id:'infi',name:'无人称不定式 · Infinitivo Impessoal'},
+{id:'part',name:'过去分词 · Particípio Passado'},
+{id:'ppc',name:'陈述式复合过去时 · Pretérito Perfeito Composto'},
+{id:'pass',name:'被动语态 · Voz Passiva'},
+{id:'cond',name:'条件式 · Condicional'},
+{id:'imp',name:'命令式 · Imperativo'}
+];
+const verbs={
+falar:{inf:'falar',part:'falado',fut:['falarei','falarás','falará','falaremos','falarão'],impf:['falava','falavas','falava','falávamos','falavam'],infp:['falar','falares','falar','falarmos','falarem'],cond:['falaria','falarias','falaria','falaríamos','falariam'],imp:['—','fala','fale','falemos','falem']},
+comer:{inf:'comer',part:'comido',fut:['comerei','comerás','comerá','comeremos','comerão'],impf:['comia','comias','comia','comíamos','comiam'],infp:['comer','comeres','comer','comermos','comerem'],cond:['comeria','comerias','comeria','comeríamos','comeriam'],imp:['—','come','coma','comamos','comam']},
+partir:{inf:'partir',part:'partido',fut:['partirei','partirás','partirá','partiremos','partirão'],impf:['partia','partias','partia','partíamos','partiam'],infp:['partir','partires','partir','partirmos','partirem'],cond:['partiria','partirias','partiria','partiríamos','partiriam'],imp:['—','parte','parta','partamos','partam']},
+ser:{inf:'ser',part:'sido',fut:['serei','serás','será','seremos','serão'],impf:['era','eras','era','éramos','eram'],infp:['ser','seres','ser','sermos','serem'],cond:['seria','serias','seria','seríamos','seriam'],imp:['—','sê','seja','sejamos','sejam']},
+estar:{inf:'estar',part:'estado',fut:['estarei','estarás','estará','estaremos','estarão'],impf:['estava','estavas','estava','estávamos','estavam'],infp:['estar','estares','estar','estarmos','estarem'],cond:['estaria','estarias','estaria','estaríamos','estariam'],imp:['—','está','esteja','estejamos','estejam']},
+ter:{inf:'ter',part:'tido',fut:['terei','terás','terá','teremos','terão'],impf:['tinha','tinhas','tinha','tínhamos','tinham'],infp:['ter','teres','ter','termos','terem'],cond:['teria','terias','teria','teríamos','teriam'],imp:['—','tem','tenha','tenhamos','tenham']},
+fazer:{inf:'fazer',part:'feito',fut:['farei','farás','fará','faremos','farão'],impf:['fazia','fazias','fazia','fazíamos','faziam'],infp:['fazer','fazeres','fazer','fazermos','fazerem'],cond:['faria','farias','faria','faríamos','fariam'],imp:['—','faz','faça','façamos','façam']},
+ir:{inf:'ir',part:'ido',fut:['irei','irás','irá','iremos','irão'],impf:['ia','ias','ia','íamos','iam'],infp:['ir','ires','ir','irmos','irem'],cond:['iria','irias','iria','iríamos','iriam'],imp:['—','vai','vá','vamos','vão']},
+dizer:{inf:'dizer',part:'dito',fut:['direi','dirás','dirá','diremos','dirão'],impf:['dizia','dizias','dizia','dizíamos','diziam'],infp:['dizer','dizeres','dizer','dizermos','dizerem'],cond:['diria','dirias','diria','diríamos','diriam'],imp:['—','diz','diga','digamos','digam']},
+ver:{inf:'ver',part:'visto',fut:['verei','verás','verá','veremos','verão'],impf:['via','vias','via','víamos','viam'],infp:['ver','veres','ver','vermos','verem'],cond:['veria','verias','veria','veríamos','veriam'],imp:['—','vê','veja','vejamos','vejam']}
+};
+const regular=(inf)=>{let stem=inf.slice(0,-2),ar=inf.endsWith('ar');return {inf,part:stem+(ar?'ado':'ido'),fut:[inf+'ei',inf+'ás',inf+'á',inf+'emos',inf+'ão'],impf:ar?[stem+'ava',stem+'avas',stem+'ava',stem+'ávamos',stem+'avam']:[stem+(inf.endsWith('er')?'ia':'ia'),stem+'ias',stem+'ia',stem+'íamos',stem+'iam'],infp:[inf,stem+(ar?'ares':'eres'),inf,stem+(ar?'armos':'ermos'),stem+(ar?'arem':'erem')],cond:[inf+'ia',inf+'ias',inf+'ia',inf+'íamos',inf+'iam'],imp:['—',stem+(ar?'a':inf.endsWith('er')?'e':'e'),stem+(ar?'e':'a'),stem+(ar?'emos':'amos'),stem+(ar?'em':'am')]}};
+function forms(v){return verbs[v]||regular(v)}
+const tenseEl=document.querySelector('#tense'),verbEl=document.querySelector('#verb');
+tenses.forEach(t=>tenseEl.add(new Option(t.name,t.id)));Object.keys(verbs).forEach(v=>verbEl.add(new Option(v,v)));
+const mode=document.querySelector('#mode');mode.onchange=()=>{tenseEl.disabled=mode.value!=='tense';verbEl.disabled=mode.value!=='verb'};mode.onchange();
+let current=null,correct=0,total=0,mistakes=JSON.parse(localStorage.getItem('ptMistakes')||'[]');
+const $=s=>document.querySelector(s),norm=s=>s.trim().toLocaleLowerCase('pt-PT').normalize('NFC').replace(/\s+/g,' ');
+function buildItems(){let items=[];Object.keys(verbs).forEach(v=>{let f=forms(v);tenses.forEach(t=>{if(t.id==='infi'||t.id==='part'){items.push({v,t,person:null,answer:t.id==='infi'?f.inf:f.part})}else if(t.id==='ppc'){persons.forEach((p,i)=>items.push({v,t,person:i,answer:['tenho','tens','tem','temos','têm'][i]+' '+f.part}))}else if(t.id==='pass'){persons.forEach((p,i)=>items.push({v,t,person:i,answer:['sou','és','é','somos','são'][i]+' '+f.part}))}else if(f[t.id])persons.forEach((p,i)=>items.push({v,t,person:i,answer:f[t.id][i]}))})});return items}
+function newQ(){let a=buildItems().filter(x=>mode.value==='tense'?x.t.id===tenseEl.value:mode.value==='verb'?x.v===verbEl.value:true);current=a[Math.floor(Math.random()*a.length)];$('#tenseName').textContent=current.t.name;$('#prompt').textContent=current.v+' · '+(current.person===null?(current.t.id==='part'?'过去分词':'不定式') : persons[current.person]);$('#hint').textContent='请写出对应形式。';$('#answer').value='';$('#feedback').textContent='';$('#answer').focus()}
+function check(){if(!current)return;let val=norm($('#answer').value);if(!val){$('#feedback').textContent='请先输入答案。';return}total++;$('#total').textContent=total;if(val===norm(current.answer)){correct++;$('#correct').textContent=correct;$('#feedback').innerHTML='<span class="good">正确！</span>';mistakes=mistakes.filter(m=>m.key!==key(current));}else{$('#feedback').innerHTML='<span class="bad">还不正确。正确答案：<span class="answer"></span></span>';$('#feedback .answer').textContent=current.answer;if(!mistakes.some(m=>m.key===key(current)))mistakes.unshift({...current,key:key(current)});}save();$('#rate').textContent=Math.round(correct/total*100)+'%';renderMistakes()}
+function key(x){return x.v+'|'+x.t.id+'|'+x.person}
+function save(){localStorage.setItem('ptMistakes',JSON.stringify(mistakes));$('#mistakeCount').textContent=mistakes.length}
+function renderMistakes(){$('#mistakeList').innerHTML=mistakes.length?mistakes.map((m,i)=>`<div class="listitem"><b>${m.v} · ${m.t.name}</b><div class="muted">${m.person===null?'不定式／分词':persons[m.person]} → <b>${m.answer}</b></div><button class="btn" data-review="${i}">复习这题</button></div>`).join(''):'<p class="muted">目前没有错题，继续保持！</p>';document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{let m=mistakes[+b.dataset.review];current=m;$('#tenseName').textContent=m.t.name;$('#prompt').textContent=m.v+' · '+(m.person===null?'不定式／分词':persons[m.person]);$('#answer').value='';$('#feedback').textContent='';switchTab('quiz')})}
+function switchTab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('#next').onclick=newQ;$('#check').onclick=check;$('#answer').addEventListener('keydown',e=>{if(e.key==='Enter')check()});$('#show').onclick=()=>{if(current)$('#feedback').textContent='参考答案：'+current.answer};$('#clear').onclick=()=>{if(confirm('确定清空所有错题吗？')){mistakes=[];save();renderMistakes()}};save();renderMistakes();
+$('#guideList').innerHTML=tenses.map(t=>'<div class="listitem"><b>'+t.name+'</b></div>').join('');
+newQ();
+</script></body></html>
